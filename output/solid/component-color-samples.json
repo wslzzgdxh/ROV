@@ -1,0 +1,1404 @@
+{
+  "source": "/home/wangjie/Disk/AI_project/ROV/rov3d模型.glb",
+  "sourceImage": {
+    "name": "无人机3d模型_basecolor.jpg",
+    "mimeType": "image/jpeg",
+    "width": 4096,
+    "height": 4096,
+    "sha256": "b5748d0f6e82672c0d74cb09a5f12301417e056ecc8f4366b48264b53d01bd0d"
+  },
+  "method": {
+    "sampling": "4 barycentric samples per triangle (centroid plus permutations of 2/3,1/6,1/6); each weighted by one quarter of original 3D triangle surface area",
+    "uvOrientation": "x=U*width-0.5, y=V*height-0.5; flipY=false; repeat wrapping; bilinear interpolation in linear light, then sRGB",
+    "clustering": "32-value luminance bands and 32x32x32 RGB cubes; no iterative clustering",
+    "recommendation": "Area-weighted channel median within the largest luminance band; preserves its slight source tint",
+    "highlights": "Exclude near-white luminance>=245 and channel spread<20 only when their total area share is below 2%; not a spatial connected-component analysis",
+    "units": "All RGB and hex values are sRGB; surface areas are relative model units"
+  },
+  "sourceMaterial": {
+    "name": "tripo_material_ae96b7c4-0155-4a04-bd1b-006178ea1fdf",
+    "pbrMetallicRoughness": {
+      "baseColorTexture": {
+        "index": 0
+      },
+      "metallicFactor": 0,
+      "roughnessFactor": 0.8999999761581421
+    }
+  },
+  "recommendedPbr": {
+    "metalness": 0,
+    "roughness": 0.8999999761581421
+  },
+  "components": [
+    {
+      "id": "hull",
+      "label": "主壳表面",
+      "triangleCount": 193345,
+      "surfaceAreaModelUnitsSquared": 1.7268612819623,
+      "surfaceAreaShare": 0.4650170749954565,
+      "recommended": {
+        "luminanceRange": [
+          32,
+          63
+        ],
+        "hex": "#28292d",
+        "srgb": [
+          40,
+          41,
+          45
+        ],
+        "areaShare": 0.3520178760640228
+      },
+      "dominantRgbCube": {
+        "hex": "#28292d",
+        "srgb": [
+          40,
+          41,
+          45
+        ],
+        "areaShare": 0.31951473826005083
+      },
+      "overallMedian": {
+        "hex": "#2e2f33",
+        "srgb": [
+          46,
+          47,
+          51
+        ],
+        "luminanceMedian": 47.0762
+      },
+      "srgbMean": {
+        "hex": "#494b4e",
+        "srgb": [
+          73,
+          75,
+          78
+        ]
+      },
+      "linearLightMean": {
+        "hex": "#5e6063",
+        "srgb": [
+          94,
+          96,
+          99
+        ]
+      },
+      "excludedExtremeHighlightAreaShare": 0.00002393820602500981,
+      "topLuminanceBands": [
+        {
+          "luminanceRange": [
+            32,
+            63
+          ],
+          "hex": "#28292d",
+          "srgb": [
+            40,
+            41,
+            45
+          ],
+          "areaShare": 0.3520178760640228
+        },
+        {
+          "luminanceRange": [
+            0,
+            31
+          ],
+          "hex": "#151618",
+          "srgb": [
+            21,
+            22,
+            24
+          ],
+          "areaShare": 0.23759394196635383
+        },
+        {
+          "luminanceRange": [
+            96,
+            127
+          ],
+          "hex": "#727478",
+          "srgb": [
+            114,
+            116,
+            120
+          ],
+          "areaShare": 0.11397416068411328
+        }
+      ],
+      "topRgbCubes": [
+        {
+          "hex": "#28292d",
+          "srgb": [
+            40,
+            41,
+            45
+          ],
+          "areaShare": 0.31951473826005083
+        },
+        {
+          "hex": "#131316",
+          "srgb": [
+            19,
+            19,
+            22
+          ],
+          "areaShare": 0.188804087331
+        },
+        {
+          "hex": "#898c8f",
+          "srgb": [
+            137,
+            140,
+            143
+          ],
+          "areaShare": 0.09300028539052398
+        }
+      ],
+      "appliedColor": {
+        "hex": "#2e2f33",
+        "srgb": [
+          46,
+          47,
+          51
+        ],
+        "luminanceMedian": 47.0762
+      }
+    },
+    {
+      "id": "frame-left",
+      "label": "左侧框架区域",
+      "triangleCount": 26291,
+      "surfaceAreaModelUnitsSquared": 0.18582738388825643,
+      "surfaceAreaShare": 0.050040444714575145,
+      "recommended": {
+        "luminanceRange": [
+          96,
+          127
+        ],
+        "hex": "#75777b",
+        "srgb": [
+          117,
+          119,
+          123
+        ],
+        "areaShare": 0.3302985174652989
+      },
+      "dominantRgbCube": {
+        "hex": "#727579",
+        "srgb": [
+          114,
+          117,
+          121
+        ],
+        "areaShare": 0.24133231996216456
+      },
+      "overallMedian": {
+        "hex": "#5e6266",
+        "srgb": [
+          94,
+          98,
+          102
+        ],
+        "luminanceMedian": 97.15359999999998
+      },
+      "srgbMean": {
+        "hex": "#56595c",
+        "srgb": [
+          86,
+          89,
+          92
+        ]
+      },
+      "linearLightMean": {
+        "hex": "#626568",
+        "srgb": [
+          98,
+          101,
+          104
+        ]
+      },
+      "excludedExtremeHighlightAreaShare": 0.00002268089545622101,
+      "topLuminanceBands": [
+        {
+          "luminanceRange": [
+            96,
+            127
+          ],
+          "hex": "#75777b",
+          "srgb": [
+            117,
+            119,
+            123
+          ],
+          "areaShare": 0.3302985174652989
+        },
+        {
+          "luminanceRange": [
+            32,
+            63
+          ],
+          "hex": "#2c2f34",
+          "srgb": [
+            44,
+            47,
+            52
+          ],
+          "areaShare": 0.168438494645666
+        },
+        {
+          "luminanceRange": [
+            64,
+            95
+          ],
+          "hex": "#4c4f54",
+          "srgb": [
+            76,
+            79,
+            84
+          ],
+          "areaShare": 0.1680384857203989
+        }
+      ],
+      "topRgbCubes": [
+        {
+          "hex": "#727579",
+          "srgb": [
+            114,
+            117,
+            121
+          ],
+          "areaShare": 0.24133231996216456
+        },
+        {
+          "hex": "#2b2e33",
+          "srgb": [
+            43,
+            46,
+            51
+          ],
+          "areaShare": 0.1358547767797409
+        },
+        {
+          "hex": "#121316",
+          "srgb": [
+            18,
+            19,
+            22
+          ],
+          "areaShare": 0.13242702228425002
+        }
+      ],
+      "appliedColor": {
+        "hex": "#5e6266",
+        "srgb": [
+          94,
+          98,
+          102
+        ],
+        "luminanceMedian": 97.15359999999998
+      }
+    },
+    {
+      "id": "frame-right",
+      "label": "右侧框架区域",
+      "triangleCount": 26463,
+      "surfaceAreaModelUnitsSquared": 0.18574818024494652,
+      "surfaceAreaShare": 0.050019116396588244,
+      "recommended": {
+        "luminanceRange": [
+          96,
+          127
+        ],
+        "hex": "#75787b",
+        "srgb": [
+          117,
+          120,
+          123
+        ],
+        "areaShare": 0.3183001624801603
+      },
+      "dominantRgbCube": {
+        "hex": "#717578",
+        "srgb": [
+          113,
+          117,
+          120
+        ],
+        "areaShare": 0.23056963251778026
+      },
+      "overallMedian": {
+        "hex": "#585b5f",
+        "srgb": [
+          88,
+          91,
+          95
+        ],
+        "luminanceMedian": 90.50659999999999
+      },
+      "srgbMean": {
+        "hex": "#55575b",
+        "srgb": [
+          85,
+          87,
+          91
+        ]
+      },
+      "linearLightMean": {
+        "hex": "#626467",
+        "srgb": [
+          98,
+          100,
+          103
+        ]
+      },
+      "excludedExtremeHighlightAreaShare": 0.000045106912957371694,
+      "topLuminanceBands": [
+        {
+          "luminanceRange": [
+            96,
+            127
+          ],
+          "hex": "#75787b",
+          "srgb": [
+            117,
+            120,
+            123
+          ],
+          "areaShare": 0.3183001624801603
+        },
+        {
+          "luminanceRange": [
+            32,
+            63
+          ],
+          "hex": "#2d2f33",
+          "srgb": [
+            45,
+            47,
+            51
+          ],
+          "areaShare": 0.21915106400412493
+        },
+        {
+          "luminanceRange": [
+            64,
+            95
+          ],
+          "hex": "#4c5054",
+          "srgb": [
+            76,
+            80,
+            84
+          ],
+          "areaShare": 0.1788239642504163
+        }
+      ],
+      "topRgbCubes": [
+        {
+          "hex": "#717578",
+          "srgb": [
+            113,
+            117,
+            120
+          ],
+          "areaShare": 0.23056963251778026
+        },
+        {
+          "hex": "#2c2e32",
+          "srgb": [
+            44,
+            46,
+            50
+          ],
+          "areaShare": 0.18362012234876252
+        },
+        {
+          "hex": "#4b4f53",
+          "srgb": [
+            75,
+            79,
+            83
+          ],
+          "areaShare": 0.1366551346417467
+        }
+      ],
+      "appliedColor": {
+        "hex": "#585b5f",
+        "srgb": [
+          88,
+          91,
+          95
+        ],
+        "luminanceMedian": 90.50659999999999
+      }
+    },
+    {
+      "id": "thruster-front-left",
+      "label": "前下左推进器区域",
+      "triangleCount": 41995,
+      "surfaceAreaModelUnitsSquared": 0.2656542214793881,
+      "surfaceAreaShare": 0.07153657929730407,
+      "recommended": {
+        "luminanceRange": [
+          0,
+          31
+        ],
+        "hex": "#121315",
+        "srgb": [
+          18,
+          19,
+          21
+        ],
+        "areaShare": 0.28672852140564764
+      },
+      "dominantRgbCube": {
+        "hex": "#111214",
+        "srgb": [
+          17,
+          18,
+          20
+        ],
+        "areaShare": 0.2553700707252413
+      },
+      "overallMedian": {
+        "hex": "#35383c",
+        "srgb": [
+          53,
+          56,
+          60
+        ],
+        "luminanceMedian": 55.36619999999999
+      },
+      "srgbMean": {
+        "hex": "#3c3f43",
+        "srgb": [
+          60,
+          63,
+          67
+        ]
+      },
+      "linearLightMean": {
+        "hex": "#4a4d50",
+        "srgb": [
+          74,
+          77,
+          80
+        ]
+      },
+      "excludedExtremeHighlightAreaShare": 0.000011353269035047354,
+      "topLuminanceBands": [
+        {
+          "luminanceRange": [
+            0,
+            31
+          ],
+          "hex": "#121315",
+          "srgb": [
+            18,
+            19,
+            21
+          ],
+          "areaShare": 0.28672852140564764
+        },
+        {
+          "luminanceRange": [
+            32,
+            63
+          ],
+          "hex": "#2b2e32",
+          "srgb": [
+            43,
+            46,
+            50
+          ],
+          "areaShare": 0.26990908806957664
+        },
+        {
+          "luminanceRange": [
+            64,
+            95
+          ],
+          "hex": "#4a4e52",
+          "srgb": [
+            74,
+            78,
+            82
+          ],
+          "areaShare": 0.19776711765774044
+        }
+      ],
+      "topRgbCubes": [
+        {
+          "hex": "#111214",
+          "srgb": [
+            17,
+            18,
+            20
+          ],
+          "areaShare": 0.2553700707252413
+        },
+        {
+          "hex": "#2a2d31",
+          "srgb": [
+            42,
+            45,
+            49
+          ],
+          "areaShare": 0.22236947891515613
+        },
+        {
+          "hex": "#494e52",
+          "srgb": [
+            73,
+            78,
+            82
+          ],
+          "areaShare": 0.1531148831896444
+        }
+      ],
+      "appliedColor": {
+        "hex": "#35383c",
+        "srgb": [
+          53,
+          56,
+          60
+        ],
+        "luminanceMedian": 55.36619999999999
+      }
+    },
+    {
+      "id": "thruster-front-right",
+      "label": "前下右推进器区域",
+      "triangleCount": 41461,
+      "surfaceAreaModelUnitsSquared": 0.2599814755186922,
+      "surfaceAreaShare": 0.07000899641534988,
+      "recommended": {
+        "luminanceRange": [
+          0,
+          31
+        ],
+        "hex": "#131416",
+        "srgb": [
+          19,
+          20,
+          22
+        ],
+        "areaShare": 0.3154551452075661
+      },
+      "dominantRgbCube": {
+        "hex": "#121215",
+        "srgb": [
+          18,
+          18,
+          21
+        ],
+        "areaShare": 0.27482638168037293
+      },
+      "overallMedian": {
+        "hex": "#303337",
+        "srgb": [
+          48,
+          51,
+          55
+        ],
+        "luminanceMedian": 50.3662
+      },
+      "srgbMean": {
+        "hex": "#383b3e",
+        "srgb": [
+          56,
+          59,
+          62
+        ]
+      },
+      "linearLightMean": {
+        "hex": "#44474a",
+        "srgb": [
+          68,
+          71,
+          74
+        ]
+      },
+      "excludedExtremeHighlightAreaShare": 0,
+      "topLuminanceBands": [
+        {
+          "luminanceRange": [
+            0,
+            31
+          ],
+          "hex": "#131416",
+          "srgb": [
+            19,
+            20,
+            22
+          ],
+          "areaShare": 0.3154551452075661
+        },
+        {
+          "luminanceRange": [
+            32,
+            63
+          ],
+          "hex": "#292c30",
+          "srgb": [
+            41,
+            44,
+            48
+          ],
+          "areaShare": 0.2712717692640253
+        },
+        {
+          "luminanceRange": [
+            64,
+            95
+          ],
+          "hex": "#4c5054",
+          "srgb": [
+            76,
+            80,
+            84
+          ],
+          "areaShare": 0.22519527442597886
+        }
+      ],
+      "topRgbCubes": [
+        {
+          "hex": "#121215",
+          "srgb": [
+            18,
+            18,
+            21
+          ],
+          "areaShare": 0.27482638168037293
+        },
+        {
+          "hex": "#292c2f",
+          "srgb": [
+            41,
+            44,
+            47
+          ],
+          "areaShare": 0.22211415504502338
+        },
+        {
+          "hex": "#4b4f53",
+          "srgb": [
+            75,
+            79,
+            83
+          ],
+          "areaShare": 0.18362543972669948
+        }
+      ],
+      "appliedColor": {
+        "hex": "#303337",
+        "srgb": [
+          48,
+          51,
+          55
+        ],
+        "luminanceMedian": 50.3662
+      }
+    },
+    {
+      "id": "thruster-rear-left",
+      "label": "后上左推进器区域",
+      "triangleCount": 39958,
+      "surfaceAreaModelUnitsSquared": 0.26041016134628714,
+      "surfaceAreaShare": 0.07012443488844697,
+      "recommended": {
+        "luminanceRange": [
+          64,
+          95
+        ],
+        "hex": "#4e5256",
+        "srgb": [
+          78,
+          82,
+          86
+        ],
+        "areaShare": 0.2815130199594536
+      },
+      "dominantRgbCube": {
+        "hex": "#4c5054",
+        "srgb": [
+          76,
+          80,
+          84
+        ],
+        "areaShare": 0.2129461978507912
+      },
+      "overallMedian": {
+        "hex": "#43474b",
+        "srgb": [
+          67,
+          71,
+          75
+        ],
+        "luminanceMedian": 70.36619999999999
+      },
+      "srgbMean": {
+        "hex": "#434649",
+        "srgb": [
+          67,
+          70,
+          73
+        ]
+      },
+      "linearLightMean": {
+        "hex": "#4e5154",
+        "srgb": [
+          78,
+          81,
+          84
+        ]
+      },
+      "excludedExtremeHighlightAreaShare": 0,
+      "topLuminanceBands": [
+        {
+          "luminanceRange": [
+            64,
+            95
+          ],
+          "hex": "#4e5256",
+          "srgb": [
+            78,
+            82,
+            86
+          ],
+          "areaShare": 0.2815130199594536
+        },
+        {
+          "luminanceRange": [
+            0,
+            31
+          ],
+          "hex": "#131416",
+          "srgb": [
+            19,
+            20,
+            22
+          ],
+          "areaShare": 0.2305250065044429
+        },
+        {
+          "luminanceRange": [
+            32,
+            63
+          ],
+          "hex": "#2d3034",
+          "srgb": [
+            45,
+            48,
+            52
+          ],
+          "areaShare": 0.22564339330122082
+        }
+      ],
+      "topRgbCubes": [
+        {
+          "hex": "#4c5054",
+          "srgb": [
+            76,
+            80,
+            84
+          ],
+          "areaShare": 0.2129461978507912
+        },
+        {
+          "hex": "#121314",
+          "srgb": [
+            18,
+            19,
+            20
+          ],
+          "areaShare": 0.20250037006601806
+        },
+        {
+          "hex": "#2c2f32",
+          "srgb": [
+            44,
+            47,
+            50
+          ],
+          "areaShare": 0.1835638925909383
+        }
+      ],
+      "appliedColor": {
+        "hex": "#43474b",
+        "srgb": [
+          67,
+          71,
+          75
+        ],
+        "luminanceMedian": 70.36619999999999
+      }
+    },
+    {
+      "id": "thruster-rear-right",
+      "label": "后上右推进器区域",
+      "triangleCount": 39790,
+      "surfaceAreaModelUnitsSquared": 0.2603437671920917,
+      "surfaceAreaShare": 0.07010655596805929,
+      "recommended": {
+        "luminanceRange": [
+          0,
+          31
+        ],
+        "hex": "#131416",
+        "srgb": [
+          19,
+          20,
+          22
+        ],
+        "areaShare": 0.25520768285163503
+      },
+      "dominantRgbCube": {
+        "hex": "#121314",
+        "srgb": [
+          18,
+          19,
+          20
+        ],
+        "areaShare": 0.2293079032132841
+      },
+      "overallMedian": {
+        "hex": "#3f4246",
+        "srgb": [
+          63,
+          66,
+          70
+        ],
+        "luminanceMedian": 65.5736
+      },
+      "srgbMean": {
+        "hex": "#434649",
+        "srgb": [
+          67,
+          70,
+          73
+        ]
+      },
+      "linearLightMean": {
+        "hex": "#515356",
+        "srgb": [
+          81,
+          83,
+          86
+        ]
+      },
+      "excludedExtremeHighlightAreaShare": 0.00004648016999413722,
+      "topLuminanceBands": [
+        {
+          "luminanceRange": [
+            0,
+            31
+          ],
+          "hex": "#131416",
+          "srgb": [
+            19,
+            20,
+            22
+          ],
+          "areaShare": 0.25520768285163503
+        },
+        {
+          "luminanceRange": [
+            32,
+            63
+          ],
+          "hex": "#2d3033",
+          "srgb": [
+            45,
+            48,
+            51
+          ],
+          "areaShare": 0.23249927427159434
+        },
+        {
+          "luminanceRange": [
+            64,
+            95
+          ],
+          "hex": "#4d5054",
+          "srgb": [
+            77,
+            80,
+            84
+          ],
+          "areaShare": 0.2180673041800042
+        }
+      ],
+      "topRgbCubes": [
+        {
+          "hex": "#121314",
+          "srgb": [
+            18,
+            19,
+            20
+          ],
+          "areaShare": 0.2293079032132841
+        },
+        {
+          "hex": "#2b2e31",
+          "srgb": [
+            43,
+            46,
+            49
+          ],
+          "areaShare": 0.19352142456436397
+        },
+        {
+          "hex": "#4b4f53",
+          "srgb": [
+            75,
+            79,
+            83
+          ],
+          "areaShare": 0.1690599098592657
+        }
+      ],
+      "appliedColor": {
+        "hex": "#3f4246",
+        "srgb": [
+          63,
+          66,
+          70
+        ],
+        "luminanceMedian": 65.5736
+      }
+    },
+    {
+      "id": "optics",
+      "label": "前面板与镜头灯窗",
+      "triangleCount": 15583,
+      "surfaceAreaModelUnitsSquared": 0.10775319837041974,
+      "surfaceAreaShare": 0.029016272268655625,
+      "recommended": {
+        "luminanceRange": [
+          0,
+          31
+        ],
+        "hex": "#111114",
+        "srgb": [
+          17,
+          17,
+          20
+        ],
+        "areaShare": 0.3011493977706005
+      },
+      "dominantRgbCube": {
+        "hex": "#0f1013",
+        "srgb": [
+          15,
+          16,
+          19
+        ],
+        "areaShare": 0.2680535830794782
+      },
+      "overallMedian": {
+        "hex": "#44464a",
+        "srgb": [
+          68,
+          70,
+          74
+        ],
+        "luminanceMedian": 69.7954
+      },
+      "srgbMean": {
+        "hex": "#515357",
+        "srgb": [
+          81,
+          83,
+          87
+        ]
+      },
+      "linearLightMean": {
+        "hex": "#6b6d70",
+        "srgb": [
+          107,
+          109,
+          112
+        ]
+      },
+      "excludedExtremeHighlightAreaShare": 0,
+      "topLuminanceBands": [
+        {
+          "luminanceRange": [
+            0,
+            31
+          ],
+          "hex": "#111114",
+          "srgb": [
+            17,
+            17,
+            20
+          ],
+          "areaShare": 0.3011493977706005
+        },
+        {
+          "luminanceRange": [
+            32,
+            63
+          ],
+          "hex": "#2f3035",
+          "srgb": [
+            47,
+            48,
+            53
+          ],
+          "areaShare": 0.1800194331262546
+        },
+        {
+          "luminanceRange": [
+            96,
+            127
+          ],
+          "hex": "#707378",
+          "srgb": [
+            112,
+            115,
+            120
+          ],
+          "areaShare": 0.14117147173764896
+        }
+      ],
+      "topRgbCubes": [
+        {
+          "hex": "#0f1013",
+          "srgb": [
+            15,
+            16,
+            19
+          ],
+          "areaShare": 0.2680535830794782
+        },
+        {
+          "hex": "#2d2f33",
+          "srgb": [
+            45,
+            47,
+            51
+          ],
+          "areaShare": 0.15091558698398422
+        },
+        {
+          "hex": "#6e7076",
+          "srgb": [
+            110,
+            112,
+            118
+          ],
+          "areaShare": 0.10311586308373857
+        }
+      ],
+      "appliedColor": {
+        "hex": "#44464a",
+        "srgb": [
+          68,
+          70,
+          74
+        ],
+        "luminanceMedian": 69.7954
+      }
+    },
+    {
+      "id": "top-equipment",
+      "label": "顶部附属结构区域",
+      "triangleCount": 67799,
+      "surfaceAreaModelUnitsSquared": 0.42518155993432954,
+      "surfaceAreaShare": 0.1144948279331355,
+      "recommended": {
+        "luminanceRange": [
+          0,
+          31
+        ],
+        "hex": "#0e0f11",
+        "srgb": [
+          14,
+          15,
+          17
+        ],
+        "areaShare": 0.2873655377732246
+      },
+      "dominantRgbCube": {
+        "hex": "#0d0e0f",
+        "srgb": [
+          13,
+          14,
+          15
+        ],
+        "areaShare": 0.2613333215705128
+      },
+      "overallMedian": {
+        "hex": "#3f4145",
+        "srgb": [
+          63,
+          65,
+          69
+        ],
+        "luminanceMedian": 64.5776
+      },
+      "srgbMean": {
+        "hex": "#4f5154",
+        "srgb": [
+          79,
+          81,
+          84
+        ]
+      },
+      "linearLightMean": {
+        "hex": "#67696c",
+        "srgb": [
+          103,
+          105,
+          108
+        ]
+      },
+      "excludedExtremeHighlightAreaShare": 0.0005189365983914623,
+      "topLuminanceBands": [
+        {
+          "luminanceRange": [
+            0,
+            31
+          ],
+          "hex": "#0e0f11",
+          "srgb": [
+            14,
+            15,
+            17
+          ],
+          "areaShare": 0.2873655377732246
+        },
+        {
+          "luminanceRange": [
+            32,
+            63
+          ],
+          "hex": "#2c2e31",
+          "srgb": [
+            44,
+            46,
+            49
+          ],
+          "areaShare": 0.20927388199430216
+        },
+        {
+          "luminanceRange": [
+            64,
+            95
+          ],
+          "hex": "#4b4d52",
+          "srgb": [
+            75,
+            77,
+            82
+          ],
+          "areaShare": 0.12756660954416904
+        }
+      ],
+      "topRgbCubes": [
+        {
+          "hex": "#0d0e0f",
+          "srgb": [
+            13,
+            14,
+            15
+          ],
+          "areaShare": 0.2613333215705128
+        },
+        {
+          "hex": "#2b2d30",
+          "srgb": [
+            43,
+            45,
+            48
+          ],
+          "areaShare": 0.18166851878969378
+        },
+        {
+          "hex": "#4a4c51",
+          "srgb": [
+            74,
+            76,
+            81
+          ],
+          "areaShare": 0.10442586297520157
+        }
+      ],
+      "appliedColor": {
+        "hex": "#3f4145",
+        "srgb": [
+          63,
+          65,
+          69
+        ],
+        "luminanceMedian": 64.5776
+      }
+    },
+    {
+      "id": "cabling",
+      "label": "顶部线缆区域",
+      "triangleCount": 9257,
+      "surfaceAreaModelUnitsSquared": 0.035782583436533934,
+      "surfaceAreaShare": 0.009635697122428824,
+      "recommended": {
+        "luminanceRange": [
+          96,
+          127
+        ],
+        "hex": "#717578",
+        "srgb": [
+          113,
+          117,
+          120
+        ],
+        "areaShare": 0.247022327546333
+      },
+      "dominantRgbCube": {
+        "hex": "#707376",
+        "srgb": [
+          112,
+          115,
+          118
+        ],
+        "areaShare": 0.20082177776693932
+      },
+      "overallMedian": {
+        "hex": "#696c6f",
+        "srgb": [
+          105,
+          108,
+          111
+        ],
+        "luminanceMedian": 107.36619999999999
+      },
+      "srgbMean": {
+        "hex": "#5f6164",
+        "srgb": [
+          95,
+          97,
+          100
+        ]
+      },
+      "linearLightMean": {
+        "hex": "#6d7073",
+        "srgb": [
+          109,
+          112,
+          115
+        ]
+      },
+      "excludedExtremeHighlightAreaShare": 0,
+      "topLuminanceBands": [
+        {
+          "luminanceRange": [
+            96,
+            127
+          ],
+          "hex": "#717578",
+          "srgb": [
+            113,
+            117,
+            120
+          ],
+          "areaShare": 0.247022327546333
+        },
+        {
+          "luminanceRange": [
+            128,
+            159
+          ],
+          "hex": "#8a8d91",
+          "srgb": [
+            138,
+            141,
+            145
+          ],
+          "areaShare": 0.22454675224830903
+        },
+        {
+          "luminanceRange": [
+            32,
+            63
+          ],
+          "hex": "#2c2d30",
+          "srgb": [
+            44,
+            45,
+            48
+          ],
+          "areaShare": 0.15941610213693627
+        }
+      ],
+      "topRgbCubes": [
+        {
+          "hex": "#707376",
+          "srgb": [
+            112,
+            115,
+            118
+          ],
+          "areaShare": 0.20082177776693932
+        },
+        {
+          "hex": "#8b8e91",
+          "srgb": [
+            139,
+            142,
+            145
+          ],
+          "areaShare": 0.18639158782090695
+        },
+        {
+          "hex": "#2b2c2f",
+          "srgb": [
+            43,
+            44,
+            47
+          ],
+          "areaShare": 0.14317990675381728
+        }
+      ],
+      "appliedColor": {
+        "hex": "#696c6f",
+        "srgb": [
+          105,
+          108,
+          111
+        ],
+        "luminanceMedian": 107.36619999999999
+      }
+    }
+  ],
+  "appliedSelection": {
+    "method": "Surface-area-weighted median RGB per whole component",
+    "reason": "Source baked lighting splits dark and bright modes; whole-component medians retain representative source tones without unstable mode jumps between matching thrusters."
+  },
+  "regroupedMotors": [
+    {
+      "id": "motor-hull-front-left",
+      "hex": "#3f4145",
+      "inheritedFrom": "top-equipment",
+      "reason": "Previously grouped cylinder region, promoted to an independent motor without changing its material appearance."
+    },
+    {
+      "id": "motor-hull-front-right",
+      "hex": "#3f4145",
+      "inheritedFrom": "top-equipment",
+      "reason": "Previously grouped cylinder region, promoted to an independent motor without changing its material appearance."
+    },
+    {
+      "id": "motor-hull-rear-left",
+      "hex": "#3f4145",
+      "inheritedFrom": "top-equipment",
+      "reason": "Previously grouped cylinder region, promoted to an independent motor without changing its material appearance."
+    },
+    {
+      "id": "motor-hull-rear-right",
+      "hex": "#3f4145",
+      "inheritedFrom": "top-equipment",
+      "reason": "Previously grouped cylinder region, promoted to an independent motor without changing its material appearance."
+    }
+  ]
+}

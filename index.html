@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f5f1" />
+    <meta name="description" content="ROV 水下机器人组件拆分工作台，保留原始网格表面，分区查看、核对与导出组件模型。" />
+    <title>ROV / 组件拆分工作台</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="icon-cube" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9M8 5.25l8 4.5"/></symbol>
+      <symbol id="icon-front" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M4 9h16M8 13v3m8-3v3"/></symbol>
+      <symbol id="icon-top" viewBox="0 0 24 24"><path d="m4 10 8-6 8 6-8 6-8-6Z"/><path d="m4 14 8 6 8-6M12 9v2"/></symbol>
+      <symbol id="icon-right" viewBox="0 0 24 24"><path d="m7 4 10 3v14l-10-3V4Z"/><path d="M7 9l10 3M12 11v9"/></symbol>
+      <symbol id="icon-triple" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M9 5v14m6-14v14"/></symbol>
+      <symbol id="icon-reset" viewBox="0 0 24 24"><path d="M4.5 10a7.5 7.5 0 1 1 1.8 7.3M4.5 10V4.5M4.5 10H10"/></symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+      <symbol id="icon-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+      <symbol id="icon-file" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8l-5-5Z"/><path d="M14 3v5h5M8 13h8m-8 4h5"/></symbol>
+      <symbol id="icon-mouse" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="6"/><path d="M12 2v7M6 9h12"/></symbol>
+    </svg>
+
+    <header class="app-header">
+      <a class="brand" href="./" aria-label="ROV 组件拆分工作台首页">
+        <span class="brand-mark"><svg><use href="#icon-cube" /></svg></span>
+        <h1><strong>ROV</strong><span class="title-divider">/</span><span>组件拆分工作台</span></h1>
+      </a>
+      <div class="header-right"><span class="header-note">COMPONENT WORKSPACE</span><span class="status"><span class="status-dot" aria-hidden="true"></span><span id="model-status" role="status">正在载入模型</span></span></div>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar" aria-label="模型查看设置">
+        <div class="model-intro">
+          <p class="eyebrow">ORIGINAL MESH / 01</p>
+          <h2>水下机器人<span class="model-badge">ROV</span></h2>
+          <div class="source-file"><svg><use href="#icon-file" /></svg><span>rov3d模型.glb</span><span class="file-format">GLB</span></div>
+        </div>
+
+        <section class="control-section comparison-section">
+          <div class="section-heading"><h3>模型比较</h3><span>COMPARE</span></div>
+          <div class="segmented-control display-controls" role="group" aria-label="模型比较方式">
+            <button data-display="compare" class="active" aria-pressed="true">并排对比</button>
+            <button data-display="overlay" aria-pressed="false">叠加核对</button>
+            <button data-display="original" aria-pressed="false">原模型</button>
+            <button data-display="rebuilt" aria-pressed="false">分组模型</button>
+          </div>
+          <p class="control-note">共享视角<span>·</span>相同比例</p>
+          <div class="geometry-audit-panel" role="status" aria-live="polite"><p id="geometry-audit" class="audit-title">正在准备电机活动件</p><p id="audit-detail" class="audit-detail">保留主体与布局，补建可转动的桨叶。</p></div>
+        </section>
+
+        <section class="control-section view-section">
+          <div class="section-heading"><h3>观察视角</h3><span>VIEW</span></div>
+          <div class="view-controls">
+            <button class="view-btn perspective-btn active" data-view="perspective" aria-pressed="true"><svg><use href="#icon-cube" /></svg><span>自由视角</span><span class="view-hint">3D</span></button>
+            <div class="orthographic-controls">
+              <button class="view-btn" data-view="front" aria-pressed="false"><svg><use href="#icon-front" /></svg><span>正视图</span></button>
+              <button class="view-btn" data-view="top" aria-pressed="false"><svg><use href="#icon-top" /></svg><span>俯视图</span></button>
+              <button class="view-btn" data-view="right" aria-pressed="false"><svg><use href="#icon-right" /></svg><span>右视图</span></button>
+            </div>
+            <div class="selection-actions">
+              <button class="view-btn subtle-btn" data-view="back" aria-pressed="false"><svg><use href="#icon-front" /></svg><span>后视图</span></button>
+              <button class="view-btn subtle-btn" data-view="bottom" aria-pressed="false"><svg><use href="#icon-top" /></svg><span>仰视图</span></button>
+            </div>
+            <button class="view-btn triple-btn" data-view="triple" aria-pressed="false"><svg><use href="#icon-triple" /></svg><span>三视图对照</span><span class="view-hint">3 VIEWS</span></button>
+          </div>
+        </section>
+
+        <section class="control-section motor-section" aria-labelledby="motor-controls-title">
+          <div class="section-heading"><h3 id="motor-controls-title">桨叶运动</h3><span>MOTION</span></div>
+          <p id="motor-motion-status" class="motor-motion-status" role="status">正在准备 8 个电机…</p>
+          <div class="motor-actions">
+            <button id="motor-toggle-all" class="subtle-btn" disabled>全部启动</button>
+            <button id="motor-reverse" class="subtle-btn" aria-pressed="false" disabled>反转</button>
+            <button id="motor-reset" class="subtle-btn" disabled>复位</button>
+          </div>
+          <div class="exposure-control motor-speed-control"><label for="motor-rpm">示意转速</label><output id="motor-rpm-value" for="motor-rpm">120 RPM</output><input id="motor-rpm" type="range" min="0" max="600" step="10" value="120" disabled /></div>
+          <details class="motor-individual"><summary>单独控制电机</summary><div id="motor-control-list" class="motor-control-list" role="group" aria-label="各电机独立启停"></div></details>
+          <p class="motor-motion-note">桨叶、桨毂与转轴为补建活动件；转速用于展示。</p>
+        </section>
+
+        <details class="control-section component-section" open>
+          <summary class="section-heading"><h3>组件结构</h3><span class="component-summary"><span id="component-count">—</span><span class="disclosure-arrow" aria-hidden="true"></span></span></summary>
+          <div class="component-toolbar"><span>原网格分组</span><button id="show-all-btn" class="text-btn">全部显示</button></div>
+          <div id="component-tree" class="component-tree" role="group" aria-label="原网格组件分组"></div>
+          <p id="selection-detail" class="selection-detail" aria-live="polite">点选模型分区，查看网格分组</p>
+          <div class="selection-actions"><button id="isolate-btn" class="subtle-btn" disabled>只看选中</button><button id="clear-selection-btn" class="subtle-btn" disabled>取消选择</button></div>
+          <div class="exposure-control explode-control"><label for="explode">组件分解</label><output id="explode-value" for="explode">0%</output><input id="explode" type="range" min="0" max="1" step="0.01" value="0" /></div>
+          <button id="export-model-btn" class="model-export-btn"><svg><use href="#icon-download" /></svg><span>导出模型与动画</span><span class="export-format">GLB</span></button>
+          <a id="download-model-link" class="model-download-link" hidden>下载动画 GLB</a>
+        </details>
+
+        <details class="control-section display-section">
+          <summary class="section-heading"><h3>显示设置</h3><span class="disclosure-caption">DISPLAY<span class="disclosure-arrow" aria-hidden="true"></span></span></summary>
+          <div class="collapsible-content">
+          <div class="field-label">分组模型材质 · 无贴图</div>
+          <div class="segmented-control material-controls" role="group" aria-label="分组模型材质">
+            <button data-mode="components" class="active" aria-pressed="true">模块原色</button>
+            <button data-mode="clay" aria-pressed="false">白模</button>
+            <button data-mode="wireframe" aria-pressed="false">线框</button>
+          </div>
+          <label class="toggle-row" for="show-grid"><span>参考网格</span><input type="checkbox" id="show-grid" checked /><span class="switch" aria-hidden="true"></span></label>
+          <label class="toggle-row" for="auto-rotate"><span>自动旋转</span><input type="checkbox" id="auto-rotate" /><span class="switch" aria-hidden="true"></span></label>
+          <div class="field-label lighting-label">灯光 · 主光 / 补光 / 轮廓光</div>
+          <div class="exposure-control"><label for="key-light">主光强度</label><output id="key-light-value" for="key-light">1.00×</output><input id="key-light" type="range" min="0" max="2" step="0.05" value="1" /></div>
+          <div class="exposure-control"><label for="light-azimuth">灯光方位</label><output id="light-azimuth-value" for="light-azimuth">-40°</output><input id="light-azimuth" type="range" min="-180" max="180" step="5" value="-40" /></div>
+          <label class="toggle-row" for="show-shadows"><span>投影与自阴影</span><input type="checkbox" id="show-shadows" checked /><span class="switch" aria-hidden="true"></span></label>
+          <div class="exposure-control"><label for="exposure">曝光强度</label><output id="exposure-value" for="exposure">1.10</output><input id="exposure" type="range" min="0.5" max="2" step="0.05" value="1.1" /></div>
+          </div>
+        </details>
+
+        <details class="control-section model-data">
+          <summary class="section-heading"><h3>分组模型统计</h3><span class="disclosure-caption">DETAILS<span class="disclosure-arrow" aria-hidden="true"></span></span></summary>
+          <div class="collapsible-content">
+          <dl class="stats">
+            <div><dt>电机</dt><dd id="motor-count">—</dd></div>
+            <div><dt>三角面</dt><dd id="triangle-count">—</dd></div>
+            <div><dt>顶点</dt><dd id="vertex-count">—</dd></div>
+            <div><dt>材质</dt><dd id="material-count">—</dd></div>
+            <div><dt>分组模型贴图</dt><dd id="texture-size">无</dd></div>
+            <div><dt>参考文件大小</dt><dd id="file-size">—</dd></div>
+          </dl>
+          </div>
+        </details>
+        <div class="sidebar-footer"><span class="small-dot" aria-hidden="true"></span>保留原形 · 曲面修整 · 实物尺寸未标定</div>
+      </aside>
+
+      <section class="viewer-panel" aria-label="三维模型查看器">
+        <div class="viewer-toolbar">
+          <div class="view-title"><span class="view-title-mark" aria-hidden="true"></span><h2 id="view-caption">自由视角</h2><span class="projection-label" id="projection-label">透视投影</span></div>
+          <div class="toolbar-actions">
+            <button class="toolbar-btn reset-btn" id="reset-btn" title="重置当前视角"><svg><use href="#icon-reset" /></svg><span>重置视角</span></button>
+            <span class="toolbar-divider" aria-hidden="true"></span>
+            <button class="toolbar-btn export-btn" id="export-btn" title="导出当前视图为 PNG 图片"><svg><use href="#icon-download" /></svg><span>导出图片</span></button>
+            <button class="toolbar-btn icon-only" id="fullscreen-btn" title="全屏查看" aria-label="全屏查看"><svg><use href="#icon-expand" /></svg></button>
+          </div>
+        </div>
+
+        <div id="viewport" data-display="compare" data-layout="horizontal" data-current-view="perspective" tabindex="0" aria-label="ROV 原始模型与原网格分组模型，拖动旋转，滚轮缩放，右键平移">
+          <div class="canvas-corner top-left" aria-hidden="true"></div><div class="canvas-corner top-right" aria-hidden="true"></div><div class="canvas-corner bottom-left" aria-hidden="true"></div><div class="canvas-corner bottom-right" aria-hidden="true"></div>
+          <div class="viewport-watermark" aria-hidden="true"><span>ROV</span><span>COMPONENT WORKSPACE</span></div>
+
+          <div class="loading-overlay" id="loading" role="status" aria-live="polite">
+            <div class="loading-card"><div class="loading-symbol"><svg><use href="#icon-cube" /></svg></div><h3 id="loading-title">正在载入模型</h3><p id="loading-detail">读取几何数据与纹理</p><div class="progress-track"><div id="loading-progress"></div></div><span class="loading-file">rov3d模型.glb</span></div>
+          </div>
+          <div class="error-panel" id="error-panel" role="alert" hidden><div class="error-card"><span class="error-symbol">!</span><h3>模型暂时无法显示</h3><p id="error-message"></p><button id="retry-btn" class="primary-btn">重新载入</button></div></div>
+          <div id="comparison-labels" class="comparison-labels"><div class="comparison-label"><div><span>原模型</span><em>TRIPO</em></div><small>原始贴图 · 仅作参考</small></div><div class="comparison-label"><div><span>分组模型</span><em>SOLID COLOR</em></div><small>原形曲面修整 · 无贴图</small></div></div>
+          <div id="overlay-legend" class="overlay-legend" hidden><span class="overlay-legend-title">同坐标叠加</span><span><i class="legend-original" aria-hidden="true"></i>原模型 · 灰色</span><span><i class="legend-grouped" aria-hidden="true"></i>分组表面 · 半透明绿色</span></div>
+          <div id="triple-labels" class="triple-labels" hidden><div class="triple-label"><span>正视图</span><small>FRONT</small></div><div class="triple-label"><span>俯视图</span><small>TOP</small></div><div class="triple-label"><span>右视图</span><small>RIGHT</small></div></div>
+          <div id="toast" class="toast" role="status" hidden></div>
+        </div>
+
+        <footer class="viewer-footer"><div class="interaction-hints"><svg><use href="#icon-mouse" /></svg><span>拖动旋转</span><i></i><span>滚轮缩放</span><i></i><span>右键平移</span></div><span class="footer-note">保留原形 · 曲面修整 · 实物尺寸未标定</span></footer>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

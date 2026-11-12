@@ -1,0 +1,29 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+
+# Local environment and registry credentials.
+.env
+.env.*
+!.env.example
+!.env.template
+/.npmrc
+
+# Keep the current deliverable and the regression/provenance fixtures only.
+/output/*
+!/output/operable/
+/output/operable/*
+!/output/operable/rov-operable-components.glb
+!/output/operable/reconstruction-report.json
+!/output/operable/export-audit.json
+!/output/operable/placement-corrected-right.png
+!/output/operable/placement-corrected-back.png
+!/output/operable/placement-corrected-bottom.png
+!/output/operable/placement-before/
+/output/operable/placement-before/*
+!/output/operable/placement-before/large-motors-baseline.json
+
+!/output/solid/
+/output/solid/*
+!/output/solid/component-color-samples.json
