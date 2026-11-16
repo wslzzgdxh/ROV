@@ -2,13 +2,15 @@
 
 基于 Three.js 的水下机器人模型查看与编辑工作台。页面对照展示原始 Tripo 模型和经过曲面修整、组件分区、活动件重建的模型，支持组件隐藏与分解、八组桨叶转动，以及带动画的 GLB 导出。
 
-![当前模型侧视图](output/operable/placement-corrected-right.png)
+![当前模型侧视图](output/operable/placement-corrected-right.png)https://cooper.didichuxing.com/didocs/2210475022924
 
 [后视图](output/operable/placement-corrected-back.png) · [仰视图](output/operable/placement-corrected-bottom.png) · [下载当前动画模型](output/operable/rov-operable-components.glb)
 
 ## 运行
 
-需要 Node.js 22.12+ 或 24+。Three.js 0.187.0 和 Vite 8.3.8 已锁定依赖。
+可双击仓库根目录的 `启动ROV工作台.bat`（Windows）；macOS/Linux 在终端运行 `./启动ROV工作台.sh`。脚本会检查 Node.js 版本、按锁文件安装依赖、启动本地服务器并打开浏览器。Windows 缺少 Node.js 时会尝试用 winget 安装 LTS 版。
+
+首次安装需要联网。若使用 Linux/macOS，或 Windows 上没有 winget，请先安装 Node.js 22.12+，再运行启动脚本。Three.js 0.187.0 和 Vite 8.3.8 已锁定依赖。
 
 ```bash
 npm ci
