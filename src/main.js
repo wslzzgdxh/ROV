@@ -27,10 +27,18 @@ const selectionEntries = [];
 const selectionByGroup = new Map();
 const orthographic = {};
 const roots = {};
-let components = [], renderer, scene, controls, perspective, floor, grid, selectionBox, studioLighting, motorMotion;
+let components = [], renderer, scene, controls, perspective, floor, grid, selectionBox, studioLighting, motorMotion, cameraOverlay, cameraOverlayContext;
 const motorChecks = new Map();
 let toastTimer, lastTime = 0, radius = 3, units = 1;
 let modelDownloadUrl;
+const cameraEffect = { enabled: false, turbidity: 35, particles: 25, backscatter: 20, noise: 12, vignette: 15 };
+const cameraParticles = Array.from({ length: 110 }, (_, index) => ({
+  x: ((index * 0.61803398875) % 1), y: ((index * 0.75487766625) % 1),
+  r: 0.5 + ((index * 37) % 19) / 10, phase: index * 2.17,
+}));
+const noiseCanvas = document.createElement('canvas');
+noiseCanvas.width = 128; noiseCanvas.height = 72;
+const noiseContext = noiseCanvas.getContext('2d');
 const clayMaterial = new THREE.MeshStandardMaterial({ color: 0x8d9b92, roughness: 0.82 });
 const wireMaterial = new THREE.MeshBasicMaterial({ color: 0x42665b, wireframe: true });
 const overlayMaterial = new THREE.MeshBasicMaterial({ color: 0x2cba85, transparent: true, opacity: 0.34, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
@@ -265,6 +273,7 @@ function render() {
   }
   renderer.setScissorTest(false);
   renderer.setViewport(0, 0, state.width, state.height);
+  renderCameraEffects();
   state.dirty = false;
 }
 
@@ -280,6 +289,7 @@ function animate(time) {
     controls.autoRotate = $('auto-rotate').checked && state.view === 'perspective';
     controls.update(delta);
   }
+  if (cameraEffect.enabled) state.dirty = true;
   if (state.dirty) render();
   requestAnimationFrame(animate);
 }
@@ -600,6 +610,7 @@ async function exportImage() {
     ctx.fillStyle = '#f3f4f0';
     ctx.fillRect(0, 0, image.width, image.height);
     ctx.drawImage(source, 0, header);
+    ctx.drawImage(cameraOverlay, 0, header);
     ctx.fillStyle = '#223c33';
     ctx.font = `600 ${Math.round(20 * ratio)}px system-ui, sans-serif`;
     ctx.fillText(`ROV  /  ${viewNames[state.view]}  /  ${sourceNames[state.display]}`, 24 * ratio, 40 * ratio);
@@ -622,7 +633,101 @@ async function exportImage() {
   finally { renderer.setPixelRatio(pixelRatio); state.dirty = true; }
 }
 
+function setSettingsTab(tab) {
+  const camera = tab === 'camera';
+  $('tab-display').classList.toggle('active', !camera);
+  $('tab-camera').classList.toggle('active', camera);
+  $('tab-display').setAttribute('aria-selected', String(!camera));
+  $('tab-camera').setAttribute('aria-selected', String(camera));
+  $('display-panel').hidden = camera;
+  $('camera-panel').hidden = !camera;
+}
+
+function renderCameraEffects() {
+  if (!cameraOverlayContext || !renderer) return;
+  const canvas = cameraOverlay, ctx = cameraOverlayContext;
+  const pixelRatio = renderer.getPixelRatio();
+  const width = state.width, height = state.height;
+  if (canvas.width !== renderer.domElement.width || canvas.height !== renderer.domElement.height) {
+    canvas.width = renderer.domElement.width;
+    canvas.height = renderer.domElement.height;
+  }
+  ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+  if (!cameraEffect.enabled) return;
+  const turbidity = cameraEffect.turbidity / 100;
+  const particles = cameraEffect.particles / 100;
+  const scatter = cameraEffect.backscatter / 100;
+  const noise = cameraEffect.noise / 100;
+  const vignette = cameraEffect.vignette / 100;
+  if (turbidity > 0) {
+    ctx.fillStyle = `rgba(30, 112, 139, ${turbidity * 0.28})`;
+    ctx.fillRect(0, 0, width, height);
+    ctx.fillStyle = `rgba(211, 225, 215, ${turbidity * 0.18})`;
+    ctx.fillRect(0, 0, width, height);
+  }
+  const seconds = performance.now() / 1000;
+  if (particles > 0) for (const particle of cameraParticles) {
+    const x = particle.x * width;
+    const y = ((particle.y + seconds * (0.018 + particle.r * 0.003)) % 1) * height;
+    const alpha = particles * (0.10 + (particle.phase % 5) * 0.018);
+    const radius = particle.r * (0.7 + scatter * 1.8);
+    if (scatter > 0.08) {
+      const glow = ctx.createRadialGradient(x, y, 0, x, y, radius * 4);
+      glow.addColorStop(0, `rgba(231, 249, 244, ${alpha * scatter * 2.2})`);
+      glow.addColorStop(1, 'rgba(231, 249, 244, 0)');
+      ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(x, y, radius * 4, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = `rgba(223, 244, 240, ${alpha})`;
+    ctx.beginPath(); ctx.arc(x, y, radius, 0, Math.PI * 2); ctx.fill();
+  }
+  if (noise > 0.005) {
+    const image = noiseContext.createImageData(noiseCanvas.width, noiseCanvas.height);
+    const t = Math.floor(seconds * 24);
+    for (let i = 0; i < image.data.length; i += 4) {
+      const value = ((i * 29 + t * 71 + ((i / 4) * t * 13)) % 251);
+      image.data[i] = value; image.data[i + 1] = value; image.data[i + 2] = value;
+      image.data[i + 3] = (value > 238 ? 180 : value < 8 ? 120 : 0) * noise;
+    }
+    noiseContext.putImageData(image, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    ctx.globalAlpha = noise * 0.62;
+    ctx.drawImage(noiseCanvas, 0, 0, width, height);
+    ctx.globalAlpha = 1;
+    ctx.imageSmoothingEnabled = true;
+  }
+  if (vignette > 0) {
+    const gradient = ctx.createRadialGradient(width / 2, height / 2, Math.min(width, height) * 0.18, width / 2, height / 2, Math.max(width, height) * 0.72);
+    gradient.addColorStop(0, 'rgba(2, 12, 19, 0)');
+    gradient.addColorStop(1, `rgba(2, 12, 19, ${vignette * 0.62})`);
+    ctx.fillStyle = gradient; ctx.fillRect(0, 0, width, height);
+  }
+}
+
 function attachUI() {
+  $('tab-display').addEventListener('click', () => setSettingsTab('display'));
+  $('tab-camera').addEventListener('click', () => setSettingsTab('camera'));
+  $('camera-sim-enabled').addEventListener('change', (event) => {
+    cameraEffect.enabled = event.target.checked;
+    state.dirty = true;
+  });
+  document.querySelectorAll('[data-camera]').forEach(input => input.addEventListener('input', () => {
+    const key = input.dataset.camera, value = Number(input.value);
+    cameraEffect[key] = value;
+    $(input.id + '-value').textContent = value + '%';
+    state.dirty = true;
+  }));
+  $('camera-reset').addEventListener('click', () => {
+    const defaults = { turbidity: 35, particles: 25, backscatter: 20, noise: 12, vignette: 15 };
+    Object.assign(cameraEffect, defaults);
+    for (const [key, value] of Object.entries(defaults)) {
+      $('camera-' + key).value = value;
+      $('camera-' + key + '-value').textContent = value + '%';
+    }
+    $('camera-sim-enabled').checked = false;
+    cameraEffect.enabled = false;
+    state.dirty = true;
+  });
   document.querySelectorAll('[data-view]').forEach((button) => button.addEventListener('click', () => setView(button.dataset.view)));
   document.querySelectorAll('button[data-display]').forEach((button) => button.addEventListener('click', () => setDisplay(button.dataset.display)));
   document.querySelectorAll('[data-mode]').forEach((button) => button.addEventListener('click', () => setMode(button.dataset.mode)));
@@ -707,6 +812,8 @@ async function init() {
   viewport.setAttribute('aria-busy', 'true');
   viewport.dataset.renderState = 'loading';
   $('export-btn').disabled = $('export-model-btn').disabled = true;
+  cameraOverlay = $('camera-noise-overlay');
+  cameraOverlayContext = cameraOverlay.getContext('2d', { alpha: true });
   try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' }); }
   catch { throw new Error('无法启动 WebGL 2，请启用浏览器硬件加速。'); }
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));

@@ -27,7 +27,7 @@
         <span class="brand-mark"><svg><use href="#icon-cube" /></svg></span>
         <h1><strong>ROV</strong><span class="title-divider">/</span><span>组件拆分工作台</span></h1>
       </a>
-      <div class="header-right"><span class="header-note">COMPONENT WORKSPACE</span><span class="status"><span class="status-dot" aria-hidden="true"></span><span id="model-status" role="status">正在载入模型</span></span></div>
+      <div class="header-right"><a href="/simulation.html" style="color:#26735b;text-decoration:none;margin-right:16px">仿真驾驶 ↗</a><span class="header-note">COMPONENT WORKSPACE</span><span class="status"><span class="status-dot" aria-hidden="true"></span><span id="model-status" role="status">正在载入模型</span></span></div>
     </header>
 
     <main class="workspace">
@@ -93,7 +93,11 @@
 
         <details class="control-section display-section">
           <summary class="section-heading"><h3>显示设置</h3><span class="disclosure-caption">DISPLAY<span class="disclosure-arrow" aria-hidden="true"></span></span></summary>
-          <div class="collapsible-content">
+          <div class="settings-tabs" role="tablist" aria-label="显示与摄像头设置">
+            <button class="settings-tab active" id="tab-display" role="tab" aria-selected="true" aria-controls="display-panel">显示设置</button>
+            <button class="settings-tab" id="tab-camera" role="tab" aria-selected="false" aria-controls="camera-panel">摄像头模拟</button>
+          </div>
+          <div class="collapsible-content" id="display-panel" role="tabpanel" aria-labelledby="tab-display">
           <div class="field-label">分组模型材质 · 无贴图</div>
           <div class="segmented-control material-controls" role="group" aria-label="分组模型材质">
             <button data-mode="components" class="active" aria-pressed="true">模块原色</button>
@@ -107,6 +111,16 @@
           <div class="exposure-control"><label for="light-azimuth">灯光方位</label><output id="light-azimuth-value" for="light-azimuth">-40°</output><input id="light-azimuth" type="range" min="-180" max="180" step="5" value="-40" /></div>
           <label class="toggle-row" for="show-shadows"><span>投影与自阴影</span><input type="checkbox" id="show-shadows" checked /><span class="switch" aria-hidden="true"></span></label>
           <div class="exposure-control"><label for="exposure">曝光强度</label><output id="exposure-value" for="exposure">1.10</output><input id="exposure" type="range" min="0.5" max="2" step="0.05" value="1.1" /></div>
+          </div>
+          <div class="camera-panel" id="camera-panel" role="tabpanel" aria-labelledby="tab-camera" hidden>
+            <p class="camera-note">实时画面效果，仅影响查看器和 PNG 截图，不改动模型。</p>
+            <label class="toggle-row" for="camera-sim-enabled"><span>启用水下摄像头效果</span><input type="checkbox" id="camera-sim-enabled" /><span class="switch" aria-hidden="true"></span></label>
+            <div class="exposure-control"><label for="camera-turbidity">浑浊与能见度</label><output id="camera-turbidity-value">35%</output><input data-camera="turbidity" id="camera-turbidity" type="range" min="0" max="100" value="35" /></div>
+            <div class="exposure-control"><label for="camera-particles">悬浮颗粒</label><output id="camera-particles-value">25%</output><input data-camera="particles" id="camera-particles" type="range" min="0" max="100" value="25" /></div>
+            <div class="exposure-control"><label for="camera-backscatter">补光散射</label><output id="camera-backscatter-value">20%</output><input data-camera="backscatter" id="camera-backscatter" type="range" min="0" max="100" value="20" /></div>
+            <div class="exposure-control"><label for="camera-noise">传感器噪点</label><output id="camera-noise-value">12%</output><input data-camera="noise" id="camera-noise" type="range" min="0" max="100" value="12" /></div>
+            <div class="exposure-control"><label for="camera-vignette">镜头暗角</label><output id="camera-vignette-value">15%</output><input data-camera="vignette" id="camera-vignette" type="range" min="0" max="100" value="15" /></div>
+            <button class="subtle-btn camera-reset" id="camera-reset">恢复默认值</button>
           </div>
         </details>
 
@@ -138,6 +152,7 @@
         </div>
 
         <div id="viewport" data-display="compare" data-layout="horizontal" data-current-view="perspective" tabindex="0" aria-label="ROV 原始模型与原网格分组模型，拖动旋转，滚轮缩放，右键平移">
+          <canvas id="camera-noise-overlay" aria-hidden="true"></canvas>
           <div class="canvas-corner top-left" aria-hidden="true"></div><div class="canvas-corner top-right" aria-hidden="true"></div><div class="canvas-corner bottom-left" aria-hidden="true"></div><div class="canvas-corner bottom-right" aria-hidden="true"></div>
           <div class="viewport-watermark" aria-hidden="true"><span>ROV</span><span>COMPONENT WORKSPACE</span></div>
 

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ROV / 仿真驾驶</title></head>
+<body><header><a href="/">ROV / 模型工作台 ↗</a><strong>水下仿真驾驶</strong><span id="status" role="status">正在准备模型…</span></header>
+<main><aside><p class="eyebrow">SIMULATION / 01</p><h1>探索水下空间</h1><p class="muted">8 电机协同 · 六自由度动力学</p>
+<label>仿真环境<select id="environment"><option value="tank">实验水箱 · 12 × 16 × 6 m</option><option value="ocean">有界水下世界 · 40 × 48 × 18 m</option><option value="openSea">开放海域 · 无限水平海域 · 水深 10 m</option></select></label>
+<details id="sun-controls" open><summary>太阳与水下光照</summary>
+<label>太阳高度角 <output id="sun-elevation-value">55°</output><input id="sun-elevation" type="range" min="5" max="90" step="1" value="55"></label>
+<label>太阳方位角 <output id="sun-azimuth-value">35°</output><input id="sun-azimuth" type="range" min="-180" max="180" step="1" value="35"></label>
+<label>太阳亮度 <output id="sun-brightness-value">1.20×</output><input id="sun-brightness" type="range" min="0" max="2" step="0.05" value="1.2"></label>
+<p class="muted" id="sea-description" hidden>水深约 10 m，以大堡礁浅海生态为参考。鹿角珊瑚的分枝、桌状珊瑚的层板、脑珊瑚沟纹与珊瑚虫杯体均由三维网格构成；另有沙地贝壳、海星、海胆、海参、海绵和海葵。</p></details>
+<details id="species-guide" hidden><summary>鱼种、尺寸与速度</summary><div id="species-list"></div><p>全长为吻端至尾鳍，按米制尺度显示。体长与习性依据博物馆资料；巡游及逃逸速度是行为模型参数，非逐物种实测。ROV 机长仍为 1 m 示例尺度。</p></details>
+<label>相机<select id="camera"><option value="follow">跟随视角</option><option value="orbit">自由观察</option><option value="fpv">第一人称</option></select></label>
+<details id="camera-simulation"><summary>水下摄像头模拟</summary>
+<p class="muted">模拟浑浊水体、悬浮颗粒、补光散射、传感器噪点与镜头暗角；只影响画面，不改变场景物理。</p>
+<label class="check"><input id="camera-effect-enabled" type="checkbox">启用摄像头干扰效果</label>
+<label>水体浑浊度 <output id="camera-turbidity-value">35%</output><input data-camera-effect="turbidity" id="camera-turbidity" type="range" min="0" max="100" value="35"></label>
+<label>悬浮颗粒 <output id="camera-particles-value">25%</output><input data-camera-effect="particles" id="camera-particles" type="range" min="0" max="100" value="25"></label>
+<label>补光散射 <output id="camera-scatter-value">20%</output><input data-camera-effect="scatter" id="camera-scatter" type="range" min="0" max="100" value="20"></label>
+<label>传感器噪点 <output id="camera-noise-value">12%</output><input data-camera-effect="noise" id="camera-noise" type="range" min="0" max="100" value="12"></label>
+<label>镜头暗角 <output id="camera-vignette-value">15%</output><input data-camera-effect="vignette" id="camera-vignette" type="range" min="0" max="100" value="15"></label>
+<button id="camera-effect-reset" type="button">关闭并恢复默认值</button></details>
+<label>驾驶方式<select id="mode"><option value="assisted">速度辅助</option><option value="manual">手动推力</option></select></label>
+<details open><summary>洋流设置</summary>
+<label>洋流速度 <output id="flow-value">0.00 m/s</output><input id="flow" type="range" min="0" max="1.5" step="0.05" value="0"></label>
+<label>流向方位角 <output id="flow-heading-value">90°</output><input id="flow-heading" type="range" min="0" max="360" step="5" value="90"></label>
+<label class="check"><input id="show-current" type="checkbox" checked>显示洋流方向（蓝色箭头）</label>
+<p class="muted">箭头指向水流流去的方向；0° 为世界 +Z，90° 为 +X。洋流影响机身水阻与鱼群漂移，开关只控制指示。速度为 0 时隐藏箭头。</p></details>
+<label class="check"><input id="arrows" type="checkbox" checked>显示电机出水方向（与机身受力相反）</label>
+<div class="actions"><button id="pause">暂停</button><button id="step" disabled>单步</button><button id="reset">复位</button></div>
+<h2>8 电机推力 <small>N</small></h2><div id="motors"></div><p id="allocation" class="muted"></p>
+<details><summary>操作与物理参数</summary><p>↑/↓ 前进/后退 · A/D 横移 · R/F 升降<br>←/→ 偏航 · W/S 俯仰 · Q/E 横滚<br>Shift 加速 · Space 按住急停 · Backspace 复位</p><p>点击画面后使用键盘。松键自动减速，急停切断推力。自由观察可拖动、缩放。</p><p>示例参数：机长 1 m，质量 18 kg，中性浮力，浮心高于重心 2 cm；大推进器 ±35 N，小电机 ±15 N。阻力和推力未经实测标定，非工程预测。</p><p>真实外观轴线可能无法独立控制全部方向；不增加隐藏驱动力。电机正输出沿桨轴向外排水，设备受到反向作用力；正反转关系待实物标定。</p></details></aside>
+<section id="viewport" tabindex="0" aria-label="ROV 仿真画面，点击后使用键盘驾驶"><canvas id="camera-effect-overlay" aria-hidden="true"></canvas><div class="scene-label"><span id="scene-name">实验水箱</span><small>固定步长 120 Hz · 示例物理参数</small></div><div id="current-hud" class="current-hud" role="status">洋流 · 静水</div><div class="telemetry"><div>深度<strong id="depth">—</strong></div><div>速度<strong id="speed">—</strong></div><div>航向<strong id="heading">—</strong></div><div>状态<strong id="contact">载入中</strong></div></div><div class="hint">↑ / ↓ 前后　A / D 横移　W / S 俯仰　R / F 升降　点击画面开始驾驶</div></section></main>
+<script type="module" src="/src/simulation/main.js"></script></body></html>
